@@ -49,6 +49,7 @@ zero_delay_final/
 ├── firmware/               # Bare-metal C/ASM firmware + prebuilt firmware.mif/.hex + hex_to_mif.py
 ├── host/                   # Python host tool, System Console TCL bridge & golden .hex test files
 └── fpga/
+    ├── de2_115/           # Cyclone IV E DE2-115 project, JTAG IP generation & instructions
     ├── de25_nano/          # Intel Agilex 5 DE25-Nano Quartus Prime Pro project
     └── de1_soc/            # Intel Cyclone V DE1-SoC wrapper, SDC & .mif files
 ```
@@ -57,8 +58,13 @@ zero_delay_final/
 
 ## Prerequisites
 
-- **Hardware:** Terasic **DE1-SoC** (Cyclone V) or **DE25-Nano** (Agilex 5) + USB cable plugged into the on-board **USB-Blaster** port.
+For **DE2-115 (Cyclone IV E)**, use the project and instructions in
+[`fpga/de2_115/README.md`](fpga/de2_115/README.md). This port uses USB-Blaster
+JTAG for image upload and telemetry, with no external UART adapter.
+
+- **Hardware:** Terasic **DE2-115** (Cyclone IV E), **DE1-SoC** (Cyclone V) or **DE25-Nano** (Agilex 5) + USB cable plugged into the on-board **USB-Blaster** port.
 - **Intel Quartus Prime:**
+  - DE2-115: **Quartus Prime Lite 21.1** with Cyclone IV E device support.
   - DE1-SoC: **Quartus Prime Standard or Lite** (includes Programmer & System Console).
   - DE25-Nano: **Quartus Prime Pro 25.1.1+** (includes Programmer & System Console).
 - **Host PC:** **Python 3.8+** (`--jtag` uses only Python's standard library — **no `pip` packages required** unless using an external USB-UART dongle with `--port`, which needs `pip install pyserial`).

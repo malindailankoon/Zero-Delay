@@ -1,0 +1,5 @@
+# Preserve CSV measurement bytes, including the csv module's CRLF line endings.
+results/de2_115/*.csv -text whitespace=cr-at-eol
+# These generated files contain tool-produced trailing spaces.
+fpga/de2_115/ip/jtagMasterIP.qsys -whitespace
+results/de2_115/programming.txt -whitespace

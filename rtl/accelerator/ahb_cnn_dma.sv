@@ -61,7 +61,7 @@ module ahb_cnn_dma import ahb_pkg::*; (
         end
     end
 
-    assign data_valid = (current_state inside {IMG_DATA, WEI_DATA, RSLT_DATA}) && dma.hready && !reset_pending && !reset_r;
+    assign data_valid = ((current_state == IMG_DATA) || (current_state == WEI_DATA) || (current_state == RSLT_DATA)) && dma.hready && !reset_pending && !reset_r;
 
 
     always_comb begin

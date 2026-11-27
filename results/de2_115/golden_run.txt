@@ -1,0 +1,10 @@
+[PING] proto=v1 weights_loaded=0 loaded_words=0/3380
+  Uploading weights: 1/14 blocks (256/3380 words)  Uploading weights: 2/14 blocks (512/3380 words)  Uploading weights: 3/14 blocks (768/3380 words)  Uploading weights: 4/14 blocks (1024/3380 words)  Uploading weights: 5/14 blocks (1280/3380 words)  Uploading weights: 6/14 blocks (1536/3380 words)  Uploading weights: 7/14 blocks (1792/3380 words)  Uploading weights: 8/14 blocks (2048/3380 words)  Uploading weights: 9/14 blocks (2304/3380 words)  Uploading weights: 10/14 blocks (2560/3380 words)  Uploading weights: 11/14 blocks (2816/3380 words)  Uploading weights: 12/14 blocks (3072/3380 words)  Uploading weights: 13/14 blocks (3328/3380 words)  Uploading weights: 14/14 blocks (3380/3380 words)
+[WEIGHTS] Loaded 3380 words in 5.218 s (2.53 KB/s, retries=0)
+[TEST-HEX] Streaming 5 golden MNIST vectors...
+  [PASS] Img 0: pred=7 golden=7 true=7 reused=0 hw=7585 cyc (303.4 us) wall=308.6 ms
+  [PASS] Img 1: pred=2 golden=2 true=2 reused=1 hw=824 cyc (33.0 us) wall=270.7 ms
+  [PASS] Img 2: pred=1 golden=1 true=1 reused=1 hw=824 cyc (33.0 us) wall=270.9 ms
+  [PASS] Img 3: pred=0 golden=0 true=0 reused=1 hw=824 cyc (33.0 us) wall=311.2 ms
+  [PASS] Img 4: pred=4 golden=4 true=4 reused=1 hw=824 cyc (33.0 us) wall=270.6 ms
+[TEST-HEX SUMMARY] RTL exact match: 5/5, True label accuracy: 5/5, retries=0

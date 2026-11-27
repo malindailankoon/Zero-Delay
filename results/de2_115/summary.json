@@ -1,0 +1,56 @@
+{
+  "board": "Terasic DE2-115",
+  "device": "EP4CE115F29C7",
+  "soc_clock_mhz": 25,
+  "golden_vectors_passed": 5,
+  "golden_vectors_total": 5,
+  "mnist_test_offset": 0,
+  "mnist_test_images": 500,
+  "correct": 481,
+  "accuracy_percent": 96.2,
+  "first_inference_including_weight_dma": {
+    "hardware_cycles": 7585,
+    "hardware_us": 303.4
+  },
+  "cached_inference": {
+    "samples": 500,
+    "min_cycles": 824,
+    "mean_cycles": 824,
+    "max_cycles": 824,
+    "hardware_us": 32.96
+  },
+  "transport_retries": 0,
+  "weight_upload_words": 3380,
+  "weight_upload_seconds_rounded": 5.218,
+  "dataset_elapsed_seconds_rounded": 147.23,
+  "end_to_end_images_per_second_rounded": 3.4,
+  "host_round_trip_ms": {
+    "min": 258.4289159999571,
+    "median": 308.00255200028914,
+    "mean": 294.4346495619957,
+    "max": 316.9842669999525
+  },
+  "quartus_estimates": {
+    "logic_elements_used": 14068,
+    "logic_elements_available": 114480,
+    "registers": 6244,
+    "memory_bits_used": 682315,
+    "memory_bits_available": 3981312,
+    "multiplier_9bit_elements_used": 88,
+    "multiplier_9bit_elements_available": 532,
+    "plls_used": 1,
+    "worst_setup_slack_ns": 5.388,
+    "worst_hold_slack_ns": 0.143,
+    "soc_fmax_mhz_slow_85C": 28.89,
+    "m9k_blocks_used": 93,
+    "m9k_blocks_available": 432,
+    "block_memory_implementation_bits": 857088
+  },
+  "notes": [
+    "Accuracy is on the first 500 MNIST test images, not the full 10000-image set.",
+    "Hardware latency is the firmware SCR1 timer interval around accelerator start/completion, including control overhead.",
+    "Host round-trip latency and throughput include image upload, JTAG/UART/TCP transfer and response.",
+    "Fmax and resource figures are Quartus fitted-design estimates; operating clock is 25 MHz.",
+    "Configuration is volatile; FPGA remains programmed until power-off or reconfiguration."
+  ]
+}

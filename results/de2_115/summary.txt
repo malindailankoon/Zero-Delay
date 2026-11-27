@@ -1,0 +1,36 @@
+Zero-Delay on Terasic DE2-115 (EP4CE115F29C7)
+Measured on real FPGA hardware, 27 November 2026, 25 MHz SoC clock.
+
+Golden vectors: 5/5 passed, zero retries.
+First inference including FC weight DMA: 7585 cycles = 303.4 us.
+Cached inference: 824 cycles = 32.96 us (all 500 benchmark samples).
+MNIST accuracy, test indices 0..499: 481/500 = 96.2%.
+End-to-end benchmark: 147.23 seconds, 3.40 images/second.
+Upload of 3380 FC weight words: 5.218 seconds, zero retries.
+
+Quartus fitted resource/timing estimates:
+Logic elements: 14068/114480 (12%); registers: 6244.
+Memory: 682315/3981312 logical bits (17%); 93/432 M9K blocks (22%).
+9-bit multiplier elements: 88/532 (17%); PLLs: 1/4.
+Worst SoC setup slack: +5.388 ns; worst hold slack: +0.143 ns.
+Estimated SoC Fmax at slow 85 C corner: 28.89 MHz.
+Operating frequency: 25 MHz from the 50 MHz board oscillator via PLL.
+The initial 50 MHz implementation failed setup timing; see initial_50mhz_timing.txt.
+
+Hardware cycle timing includes firmware control/bus/interrupt overhead but excludes
+host image transfer. End-to-end speed includes JTAG, UART, TCP and response costs.
+Accuracy is for the first 500 test images; it is not a full-test-set accuracy result.
+No CPU-only baseline was measured.
+
+Files:
+golden.csv, mnist.csv: per-image predictions, cycles, latency and retry counts.
+golden_run.txt, mnist_run.txt: raw host output, including the confusion matrix.
+fitter.txt, timing_summary.txt: concise Quartus resource and timing reports.
+programming.txt: successful FPGA configuration log.
+manifest.json: repository commit, local source hashes, bitstream and dataset hashes.
+summary.json: machine-readable results.
+Verbose build, fitter, timing, and pin reports remain local; their hashes are
+recorded under local_artifact_sha256 in manifest.json.
+
+The board is programmed in volatile configuration RAM; power cycling restores
+its previous flash image. Re-run instructions are in fpga/de2_115/README.md.

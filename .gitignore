@@ -57,3 +57,12 @@ transcript
 *.wlf
 .DS_Store
 Thumbs.db
+
+# Downloaded benchmark datasets
+/data/
+
+# Keep concise board results in git; retain verbose generated reports locally.
+/results/de2_115/build.txt
+/results/de2_115/fitter_full.txt
+/results/de2_115/pin_assignments.txt
+/results/de2_115/timing_full.txt

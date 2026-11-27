@@ -1,0 +1,6 @@
+dataset,image_index,true_label,golden_prediction,prediction,correct,weights_reused,hardware_cycles,clock_mhz,hardware_us,host_round_trip_ms,cumulative_retries
+golden,0,7,7,7,1,0,7585,25.0,303.4,308.58962699994663,0
+golden,1,2,2,2,1,1,824,25.0,32.96,270.66113999990193,0
+golden,2,1,1,1,1,1,824,25.0,32.96,270.93732899993483,0
+golden,3,0,0,0,1,1,824,25.0,32.96,311.18864200016105,0
+golden,4,4,4,4,1,1,824,25.0,32.96,270.6479169996783,0

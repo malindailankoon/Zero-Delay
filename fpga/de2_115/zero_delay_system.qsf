@@ -1,0 +1,113 @@
+# Terasic DE2-115, EP4CE115F29C7, 50 MHz, USB-Blaster JTAG transport.
+# Pins: https://www.terasic.com.tw/attachment/archive/502/DE2_115_User_manual.pdf
+set_global_assignment -name FAMILY "Cyclone IV E"
+set_global_assignment -name DEVICE EP4CE115F29C7
+set_global_assignment -name TOP_LEVEL_ENTITY zero_delay_system
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+set_global_assignment -name VERILOG_INPUT_VERSION SYSTEMVERILOG_2005
+set_global_assignment -name SEARCH_PATH ../../SyntaCore_cpu/src/includes
+set_global_assignment -name VERILOG_MACRO "ZERO_DELAY_CYCLONE_IV=1"
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS "AS INPUT TRI-STATED"
+set_global_assignment -name NUM_PARALLEL_PROCESSORS 4
+# Avoid excessive FSM fanout tracing in Quartus Lite 21.1; keep RTL encodings.
+set_global_assignment -name EXTRACT_VERILOG_STATE_MACHINES OFF
+# A second long-running fanout traversal occurred in the timing-driven mapper.
+# Final fitted timing is checked by TimeQuest at the 25 MHz PLL output.
+set_global_assignment -name SYNTH_TIMING_DRIVEN_SYNTHESIS OFF
+set_global_assignment -name SDC_FILE zero_delay_system.sdc
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/ahb_pkg.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/ahb_if.sv
+set_global_assignment -name SYSTEMVERILOG_FILE zero_delay_system.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/jtag_mm_uart_bridge.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../SyntaCore_cpu/src/core/pipeline/scr1_tracelog.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../SyntaCore_cpu/src/core/pipeline/scr1_pipe_top.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../SyntaCore_cpu/src/core/pipeline/scr1_pipe_tdu.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../SyntaCore_cpu/src/core/pipeline/scr1_pipe_mprf.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../SyntaCore_cpu/src/core/pipeline/scr1_pipe_lsu.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../SyntaCore_cpu/src/core/pipeline/scr1_pipe_ifu.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../SyntaCore_cpu/src/core/pipeline/scr1_pipe_idu.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../SyntaCore_cpu/src/core/pipeline/scr1_pipe_ialu.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../SyntaCore_cpu/src/core/pipeline/scr1_pipe_hdu.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../SyntaCore_cpu/src/core/pipeline/scr1_pipe_exu.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../SyntaCore_cpu/src/core/pipeline/scr1_pipe_csr.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../SyntaCore_cpu/src/core/pipeline/scr1_ipic.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../SyntaCore_cpu/src/core/primitives/scr1_reset_cells.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../SyntaCore_cpu/src/core/primitives/scr1_cg.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../SyntaCore_cpu/src/core/scr1_tapc_synchronizer.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../SyntaCore_cpu/src/core/scr1_tapc_shift_reg.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../SyntaCore_cpu/src/core/scr1_tapc.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../SyntaCore_cpu/src/core/scr1_scu.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../SyntaCore_cpu/src/core/scr1_dmi.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../SyntaCore_cpu/src/core/scr1_dm.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../SyntaCore_cpu/src/core/scr1_core_top.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../SyntaCore_cpu/src/core/scr1_clk_ctrl.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../SyntaCore_cpu/src/top/scr1_top_ahb.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../SyntaCore_cpu/src/top/scr1_timer.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../SyntaCore_cpu/src/top/scr1_tcm.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../SyntaCore_cpu/src/top/scr1_imem_router.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../SyntaCore_cpu/src/top/scr1_imem_ahb.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../SyntaCore_cpu/src/top/scr1_dp_memory.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../SyntaCore_cpu/src/top/scr1_dmem_router.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../SyntaCore_cpu/src/top/scr1_dmem_ahb.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/accelerator/window.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/accelerator/serializer.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/accelerator/quantizer.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/accelerator/max_pool.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/accelerator/fc_layer.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/accelerator/conv_rom.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/accelerator/cnn_datapath.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/accelerator/cnn_controller.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/accelerator/cnn_accel_top.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/accelerator/argmax.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/top/soc_top.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/top/ahb_sys_top.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/uart/uart_tx.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/uart/uart_rx_fifo.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/uart/uart_rx.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/uart/ahb_uart.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/sram/ahb_sram.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/accelerator/ahb_cnn_dma.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/accelerator/ahb_cnn_ctrl.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/arbiter/ahb_arbiter.sv
+set_global_assignment -name QIP_FILE ip/jtagMasterIP/synthesis/jtagMasterIP.qip
+set_location_assignment PIN_Y2 -to "CLOCK_50"
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to "CLOCK_50"
+set_location_assignment PIN_M23 -to "KEY0_N"
+set_instance_assignment -name IO_STANDARD "2.5 V" -to "KEY0_N"
+set_location_assignment PIN_G19 -to "LEDR[0]"
+set_instance_assignment -name IO_STANDARD "2.5 V" -to "LEDR[0]"
+set_location_assignment PIN_F19 -to "LEDR[1]"
+set_instance_assignment -name IO_STANDARD "2.5 V" -to "LEDR[1]"
+set_location_assignment PIN_E19 -to "LEDR[2]"
+set_instance_assignment -name IO_STANDARD "2.5 V" -to "LEDR[2]"
+set_location_assignment PIN_F21 -to "LEDR[3]"
+set_instance_assignment -name IO_STANDARD "2.5 V" -to "LEDR[3]"
+set_location_assignment PIN_F18 -to "LEDR[4]"
+set_instance_assignment -name IO_STANDARD "2.5 V" -to "LEDR[4]"
+set_location_assignment PIN_E18 -to "LEDR[5]"
+set_instance_assignment -name IO_STANDARD "2.5 V" -to "LEDR[5]"
+set_location_assignment PIN_J19 -to "LEDR[6]"
+set_instance_assignment -name IO_STANDARD "2.5 V" -to "LEDR[6]"
+set_location_assignment PIN_H19 -to "LEDR[7]"
+set_instance_assignment -name IO_STANDARD "2.5 V" -to "LEDR[7]"
+set_location_assignment PIN_J17 -to "LEDR[8]"
+set_instance_assignment -name IO_STANDARD "2.5 V" -to "LEDR[8]"
+set_location_assignment PIN_G17 -to "LEDR[9]"
+set_instance_assignment -name IO_STANDARD "2.5 V" -to "LEDR[9]"
+set_location_assignment PIN_G18 -to "HEX0[0]"
+set_instance_assignment -name IO_STANDARD "2.5 V" -to "HEX0[0]"
+set_location_assignment PIN_F22 -to "HEX0[1]"
+set_instance_assignment -name IO_STANDARD "2.5 V" -to "HEX0[1]"
+set_location_assignment PIN_E17 -to "HEX0[2]"
+set_instance_assignment -name IO_STANDARD "2.5 V" -to "HEX0[2]"
+set_location_assignment PIN_L26 -to "HEX0[3]"
+set_instance_assignment -name IO_STANDARD "2.5 V" -to "HEX0[3]"
+set_location_assignment PIN_L25 -to "HEX0[4]"
+set_instance_assignment -name IO_STANDARD "2.5 V" -to "HEX0[4]"
+set_location_assignment PIN_J22 -to "HEX0[5]"
+set_instance_assignment -name IO_STANDARD "2.5 V" -to "HEX0[5]"
+set_location_assignment PIN_H22 -to "HEX0[6]"
+set_instance_assignment -name IO_STANDARD "2.5 V" -to "HEX0[6]"
+
+set_global_assignment -name LAST_QUARTUS_VERSION "21.1.0 Lite Edition"
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS_NO_OUTPUT_GND "AS INPUT TRI-STATED"

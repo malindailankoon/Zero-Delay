@@ -21,7 +21,7 @@ set MAX_TX_BATCH 1100
 set master_paths [get_service_paths master]
 if {[llength $master_paths] == 0} {
     puts stderr "\[ERROR\] No JTAG Master service found."
-    puts stderr "        Make sure the DE25-Nano is programmed with the JTAG bridge .sof"
+    puts stderr "        Make sure the FPGA board is programmed with the JTAG bridge .sof"
     puts stderr "        and close Quartus Programmer if it is still holding the USB-Blaster."
     exit 1
 }

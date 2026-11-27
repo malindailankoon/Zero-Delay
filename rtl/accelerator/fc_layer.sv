@@ -33,8 +33,37 @@ module fc_layer #(
     genvar b;
     generate
         for (b = 0; b < 20; b++) begin : gen_wei_bank
-            (* ram_style = "block", ramstyle = "no_rw_check" *) logic [31:0] mem [0:168];
             logic [31:0] bank_rdata;
+`ifdef ZERO_DELAY_CYCLONE_IV
+            // Quartus Lite 21.1 does not infer these generated weight banks
+            // reliably. One synchronous-read M9K per bank preserves latency.
+            altsyncram #(
+                .intended_device_family ("Cyclone IV E"),
+                .operation_mode ("DUAL_PORT"),
+                .ram_block_type ("M9K"),
+                .width_a (32), .widthad_a (8), .numwords_a (169),
+                .width_b (32), .widthad_b (8), .numwords_b (169),
+                .width_byteena_a (1),
+                .address_reg_b ("CLOCK0"),
+                .rdcontrol_reg_b ("CLOCK0"),
+                .outdata_reg_b ("UNREGISTERED"),
+                .read_during_write_mode_mixed_ports ("DONT_CARE"),
+                .power_up_uninitialized ("TRUE")
+            ) u_weights (
+                .clock0 (clk), .clock1 (1'b1),
+                .clocken0 (1'b1), .clocken1 (1'b1),
+                .clocken2 (1'b1), .clocken3 (1'b1),
+                .aclr0 (1'b0), .aclr1 (1'b0),
+                .address_a (wr_row), .address_b (step_idx),
+                .addressstall_a (1'b0), .addressstall_b (1'b0),
+                .data_a (wei_data), .data_b (32'd0),
+                .wren_a (wei_valid && (wr_bank == 5'(b))), .wren_b (1'b0),
+                .rden_a (1'b1), .rden_b (pool_valid),
+                .byteena_a (1'b1), .byteena_b (1'b1),
+                .q_a (), .q_b (bank_rdata), .eccstatus ()
+            );
+`else
+            (* ram_style = "block", ramstyle = "no_rw_check" *) logic [31:0] mem [0:168];
 
 // synthesis translate_off
 `ifndef SYNTHESIS
@@ -65,6 +94,7 @@ module fc_layer #(
                     bank_rdata <= mem[step_idx];
                 end
             end
+`endif
 
             assign weights_row[32*b +: 32] = bank_rdata;
         end

@@ -90,7 +90,7 @@ module cnn_controller #(
 
     // Status flags
     assign busy_w = (((current_state != ST_IDLE) && (current_state != ST_DONE)) && !(reset_r && dma_ready)) ||
-                    ((current_state inside {ST_IDLE, ST_DONE}) && start_r && !reset_r);
+                    (((current_state == ST_IDLE) || (current_state == ST_DONE)) && start_r && !reset_r);
     assign done_w = (current_state == ST_DONE) && !start_r && !reset_r;
 
     always_comb begin
@@ -178,7 +178,7 @@ module cnn_controller #(
             current_state <= next_state;
 
             // Reset counters & FIFO when launching a new inference from IDLE or DONE
-            if ((current_state inside {ST_IDLE, ST_DONE}) && start_r) begin
+            if (((current_state == ST_IDLE) || (current_state == ST_DONE)) && start_r) begin
                 wei_words_fetched <= 12'd0;
                 img_words_fetched <= 8'd0;
                 img_words_sent    <= 8'd0;

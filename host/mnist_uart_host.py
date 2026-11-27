@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import gzip
 import socket
 import struct
@@ -797,11 +798,15 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument("--count", type=int, default=None, help="Number of MNIST images to run")
     parser.add_argument("--confusion", action="store_true", help="Print 10x10 confusion matrix")
     parser.add_argument("--self-test", action="store_true", help="Run offline codec/emulator self-tests")
+    parser.add_argument("--csv", type=Path, help="Write per-image hardware cycles and host round-trip times to CSV")
 
     args = parser.parse_args(argv)
 
     if args.self_test:
         return run_self_test()
+
+    if args.fclk_mhz <= 0:
+        parser.error("--fclk-mhz must be positive")
 
     if not (args.ping or args.reset_cnn or args.load_weights or args.test_hex or args.mnist_idx):
         parser.error("Specify --self-test or at least one action (--ping, --load-weights, --test-hex, --mnist-idx, --reset-cnn).")
@@ -824,8 +829,28 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         parser.error("Specify --port COMx, --jtag, or --tcp HOST:PORT (or pass --self-test).")
 
     client = MnistUartClient(transport=transport, max_retries=args.retries)
+    csv_file = None
+    csv_writer = None
+
+    def record_result(dataset, index, label, golden, tel, wall_ms):
+        if csv_writer is not None:
+            csv_writer.writerow([
+                dataset, index, label, golden, tel.pred, int(tel.pred == label),
+                int(tel.weights_reused), tel.value, args.fclk_mhz,
+                tel.value / args.fclk_mhz, wall_ms, client.total_retries,
+            ])
+            csv_file.flush()
 
     try:
+        if args.csv:
+            args.csv.parent.mkdir(parents=True, exist_ok=True)
+            csv_file = args.csv.open("w", newline="", encoding="utf-8")
+            csv_writer = csv.writer(csv_file)
+            csv_writer.writerow([
+                "dataset", "image_index", "true_label", "golden_prediction",
+                "prediction", "correct", "weights_reused", "hardware_cycles",
+                "clock_mhz", "hardware_us", "host_round_trip_ms", "cumulative_retries",
+            ])
         if args.ping:
             tel = client.ping()
             print(
@@ -861,6 +886,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 tel = client.infer_image(im)
                 ms = (time.perf_counter() - t0) * 1000.0
                 us_hw = tel.value / args.fclk_mhz
+                record_result("golden", idx, t_lbl, g_pred, tel, ms)
                 rtl_ok = tel.pred == g_pred
                 lbl_ok = tel.pred == t_lbl
                 rtl_matches += int(rtl_ok)
@@ -890,7 +916,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             print(f"[MNIST] Streaming {total} images from index {args.offset}...")
             t_start = time.perf_counter()
             for idx, (im, lbl) in enumerate(zip(images, labels), start=1):
+                t0 = time.perf_counter()
                 tel = client.infer_image(im)
+                wall_ms = (time.perf_counter() - t0) * 1000.0
+                record_result("mnist", args.offset + idx - 1, lbl, "", tel, wall_ms)
                 if tel.pred == lbl:
                     correct += 1
                 if 0 <= lbl < 10 and 0 <= tel.pred < 10:
@@ -921,6 +950,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
         return 0
     finally:
+        if csv_file is not None:
+            csv_file.close()
         transport.close()
 
 
